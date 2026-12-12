@@ -327,6 +327,7 @@ jobs:
             sed -i "s|description = \"RustDesk Remote Desktop\"|description = \"${{ env.CUSTOM_APPNAME }}\"|" ./Cargo.toml || true
             sed -i "s|\"RustDesk Remote Desktop\"|\"${{ env.CUSTOM_APPNAME }}\"|" ./flutter/windows/runner/Runner.rc || true
             sed -i "s|VALUE \"InternalName\", \"rustdesk\"|VALUE \"InternalName\", \"${{ env.CUSTOM_APPNAME }}\"|" ./flutter/windows/runner/Runner.rc || true
+            sed -i "s|RustDesk Remote Desktop|${{ env.CUSTOM_APPNAME }}|g" ./libs/portable/Cargo.toml ./Cargo.toml || true
           fi
           echo "::endgroup::"
 
