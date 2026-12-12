@@ -233,7 +233,9 @@ jobs:
         with:
           version: ${{ env.LLVM_VERSION }}
 
-      - name: Install Flutter
+      - name: Install unzip
+        run: choco install -y unzip --no-progress
+        - name: Install Flutter
         uses: subosito/flutter-action@v2
         with:
           channel: "stable"
