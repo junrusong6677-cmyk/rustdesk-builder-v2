@@ -241,6 +241,8 @@ jobs:
 
       - name: Replace Flutter engine (rustdesk custom)
         run: |
+          $env:Path = "$env:FLUTTER_ROOT\bin;$env:Path"
+          Add-Content $env:GITHUB_PATH "$env:FLUTTER_ROOT\bin"
           flutter doctor -v
           flutter precache --windows
           Invoke-WebRequest -Uri https://github.com/rustdesk/engine/releases/download/main/windows-x64-release.zip -OutFile windows-x64-release.zip
