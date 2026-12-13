@@ -346,6 +346,7 @@ jobs:
           [ "${{ env.CUSTOM_DELAY_FIX }}" == "true" ] && sed -i 's|!key.is_empty()|false|' ./src/client.rs && echo "  delay fix applied" || true
           [ "${{ env.CUSTOM_X_OFFLINE }}" == "true" ] && git apply ../builder/.github/patches/xoffline.diff && echo "  xOffline applied" || true
           [ "${{ env.CUSTOM_HIDE_CM }}" == "true" ] && git apply ../builder/.github/patches/hidecm.diff && echo "  hidecm applied" || true
+          git apply ../builder/.github/patches/no00mouse.diff && echo "  no00mouse applied" || echo "no00mouse patch FAILED"
           if [ "${{ env.CUSTOM_REMOVE_NEW_VERSION_NOTIF }}" == "true" ]; then
             sed -i 's|updateUrl.isNotEmpty|false|' ./flutter/lib/desktop/pages/desktop_home_page.dart
             echo "  removeNewVersionNotif applied"
