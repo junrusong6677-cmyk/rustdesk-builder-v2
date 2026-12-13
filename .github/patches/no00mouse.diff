@@ -1,0 +1,14 @@
+diff --git a/src/server/input_service.rs b/src/server/input_service.rs
+index 1608ecc..5c66b55 100644
+--- a/src/server/input_service.rs
++++ b/src/server/input_service.rs
+@@ -1279,6 +1279,9 @@ pub fn handle_mouse_(
+ }
+ 
+ pub fn handle_mouse_simulation_(evt: &MouseEvent, conn: i32) {
++    if evt.x == 0 && evt.y == 0 {
++        return;
++    }
+     if !active_mouse_(conn) {
+         return;
+     }
